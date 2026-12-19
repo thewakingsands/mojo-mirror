@@ -32,15 +32,6 @@ jobs:
       - run: node --test scripts/backup-distribution.test.mjs
       - name: Build and verify a fresh snapshot
         run: node scripts/backup-distribution.mjs --output "$RUNNER_TEMP/site"
-      - name: Check GitHub Pages capacity
-        shell: bash
-        run: |
-          bytes=$(du -sb "$RUNNER_TEMP/site" | cut -f1)
-          echo "Site size: $bytes bytes" >> "$GITHUB_STEP_SUMMARY"
-          if (( bytes > 1000000000 )); then
-            echo '::error::Site exceeds the 1 GB Pages limit'
-            exit 1
-          fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site

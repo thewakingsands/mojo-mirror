@@ -16,7 +16,7 @@ Run **Actions → Mirror public releases → Run workflow** on the default branc
 
 The read-only build tests the CLI, downloads into a fresh directory, verifies the indexes' references, file sizes and digests, and checks the [1 GB site limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Only a complete tree becomes a `github-pages` artifact. Only the deploy job has Pages and OIDC write permissions. Failed builds do not deploy partial data; on deployment failure verify that the last good site is still served.
 
-Enable Actions failure notifications. Monitor the last successful **deploy**, CLI counts and completion time, site size in the run summary and monthly bandwidth (100 GB soft limit). Investigate two missed refreshes even without a failure alert: GitHub can disable schedules after 60 days of public repository inactivity. Check the failing resource in the logs and start a fresh run once fixed.
+Enable Actions failure notifications. Monitor the last successful **deploy**, file counts, completion time and `totalBytes` in the CLI output, and monthly bandwidth (100 GB soft limit). Investigate two missed refreshes even without a failure alert: GitHub can disable schedules after 60 days of public repository inactivity. Check the failing resource in the logs and start a fresh run once fixed.
 
 ## Roll back without the primary site
 
